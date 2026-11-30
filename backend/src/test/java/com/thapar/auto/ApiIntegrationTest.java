@@ -98,6 +98,14 @@ class ApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("the bare host is public and describes the API")
+    void rootIsPublic() {
+        ResponseEntity<Map> res = rest.getForEntity("/", Map.class);
+        assertEquals(200, res.getStatusCode().value());
+        assertEquals("Thapar Auto API", res.getBody().get("service"));
+    }
+
+    @Test
     @DisplayName("only thapar.edu addresses can register")
     void rejectsOutsideDomain() {
         assertEquals(HttpStatus.FORBIDDEN, post("/api/auth/student/register",

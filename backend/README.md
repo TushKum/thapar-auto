@@ -6,7 +6,7 @@ Java 17 · Spring Boot 3.3.5 (Web, Data JPA, Validation, Security) · Flyway · 
 
 ```bash
 ./gradlew bootRun            # dev profile: H2 in memory, demo mode on, port 8080
-./gradlew test               # 39 tests
+./gradlew test               # 40 tests
 ```
 
 | Variable | Default | Meaning |

@@ -20,7 +20,7 @@ Thapar Auto is a ride-booking system for the shared electric auto-rickshaws that
 
 The client is a single Flutter codebase for Android and the web. The server is a Spring Boot 3 application on Java 17 with Spring Security, JPA/Hibernate, Flyway migrations and a MySQL database (H2 for development and demos). The heart of the system is a transactional seat-pooling matcher. A shared booking joins the fullest compatible auto already on the road; otherwise the longest-waiting idle auto is dispatched from a first-in-first-out queue. Candidate autos are row-locked, so two students can never both take the last seat. Riders can also book a whole auto privately for a flat \Rs40.
 
-Each booking moves through PENDING, PAID, ONBOARD and COMPLETED (or CANCELLED). Boarding requires a 4-digit OTP that the rider reads to the driver; five wrong attempts lock that booking. Drivers go online or offline, see their queue position, rider manifest and earnings, and riders rate trips, view receipts, star favourite stops and reach SOS and share-trip actions. Quality is backed by 39 JUnit tests, 10 Flutter tests and a 29-case test suite, which found and fixed one defect in trip settlement. The system is deployed with the API on Render and the web app on GitHub Pages.
+Each booking moves through PENDING, PAID, ONBOARD and COMPLETED (or CANCELLED). Boarding requires a 4-digit OTP that the rider reads to the driver; five wrong attempts lock that booking. Drivers go online or offline, see their queue position, rider manifest and earnings, and riders rate trips, view receipts, star favourite stops and reach SOS and share-trip actions. Quality is backed by 40 JUnit tests, 10 Flutter tests and a 29-case test suite, which found and fixed one defect in trip settlement. The system is deployed with the API on Render and the web app on GitHub Pages.
 
 \tableofcontents
 \listoffigures
@@ -279,13 +279,13 @@ The upstream project carries no licence, so its authors keep all rights. The cop
 \textbf{Suite} & \textbf{Tests} & \textbf{Covers} \\
 \midrule
 MatchingServiceTest & 7 & Pooling, dispatch, FIFO order, capacity, trip completion \\
-ApiIntegrationTest & 13 & HTTP flows, validation and error shapes \\
+ApiIntegrationTest & 14 & HTTP flows, validation and error shapes \\
 ReviewRegressionTest & 6 & Earlier review findings (races, lifecycle) \\
 RideFeaturesTest & 6 & OTP, guessing limit, ratings, earnings, unpaid settlement \\
 RideTypesTest & 4 & Private rides, online/offline \\
 DemoModeTest, ContractFixtureTest & 3 & Demo endpoints; JSON fixtures shared with Flutter \\
 \midrule
-\textbf{JUnit total} & \textbf{39} & All passing \\
+\textbf{JUnit total} & \textbf{40} & All passing \\
 Flutter (\code{flutter test}) & 10 & API contract parsing against the backend's fixtures; widget smoke test \\
 \bottomrule
 \end{tabularx}

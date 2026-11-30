@@ -56,7 +56,7 @@ public class SecurityConfig {
                 // Demo sign-in. The controller only exists in demo mode; when it
                 // is off these paths simply 404.
                 .requestMatchers("/api/demo/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/api/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
 
                 // --- students ---

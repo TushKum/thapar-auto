@@ -52,7 +52,7 @@ Use the `mysql` Spring profile with `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASS
 ## Tests
 
 ```bash
-cd backend && ./gradlew test          # 39 JUnit tests
+cd backend && ./gradlew test          # 40 JUnit tests
 cd app && flutter test                # 10 Flutter tests
 python3 docs/test-cases/run_api_tests.py http://localhost:8080   # 23 API test cases (fresh backend)
 ```

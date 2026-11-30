@@ -1,1 +1,1 @@
-{"direction":"FORWARD","poolableAutos":[{"autoId":"bdc4240a-5568-4674-81f4-634eca495e41","capacity":4,"seatsAvailable":1}],"idleAutosAvailable":0,"hasAnyAuto":true,"fare":10,"farePerSeat":10,"privateFare":40,"privateAvailable":false}
+{"direction":"FORWARD","poolableAutos":[{"autoId":"c8107336-826a-4a89-a0a6-ce94b792534f","capacity":4,"seatsAvailable":1}],"idleAutosAvailable":0,"hasAnyAuto":true,"fare":10,"farePerSeat":10,"privateFare":40,"privateAvailable":false}

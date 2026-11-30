@@ -3,7 +3,7 @@
 - **[Thapar_Auto_Test_Cases.xlsx](Thapar_Auto_Test_Cases.xlsx)**: 29 cases in the course template (preconditions, data, steps, expected, actual, status, priority, evidence).
 - **[run_api_tests.py](run_api_tests.py)**: executes the 23 API cases against a freshly started backend and writes [results.json](results.json).
 - **[build_test_sheet.py](build_test_sheet.py)**: fills the template from those results (`pip install openpyxl`).
-- Automated suites: 39 JUnit tests in `backend/src/test` (`./gradlew test`) and 10 Flutter tests in `app/test` (`flutter test`).
+- Automated suites: 40 JUnit tests in `backend/src/test` (`./gradlew test`) and 10 Flutter tests in `app/test` (`flutter test`).
 
 ## Summary
 
