@@ -10,4 +10,4 @@
 | Test cases | [test-cases/](test-cases) |
 | Screenshots | [screenshots/](screenshots) |
 
-`build-pdfs.sh` recompiles every PDF with Tectonic; `latex/` holds the shared styles that the script copies into each folder. Team names, roll numbers and the guide's name are placeholders shown in grey brackets. Search the `.tex` files for `\ph{` to fill them in.
+`build-pdfs.sh` recompiles every PDF with Tectonic; `latex/` holds the shared styles that the script copies into each folder. The guide's name and designation are still placeholders, shown in grey brackets. Search the `.tex` files for `\ph{` to fill them in.

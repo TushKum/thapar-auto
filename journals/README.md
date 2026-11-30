@@ -1,10 +1,9 @@
 # Member journals
 
-One markdown journal per team member, with week-by-week entries from 3 August to 30 November 2026.
+One markdown journal per team member, week by week.
 
-- [member-1.md](member-1.md): backend
-- [member-2.md](member-2.md): student app and maps
-- [member-3.md](member-3.md): driver app and web login
-- [member-4.md](member-4.md): UML, testing, docs, deployment
-
-Names, roll numbers, hours and reflections are placeholders to fill in.
+| Member | Roll no. | Focus | Journal |
+|---|---|---|---|
+| Trijal | 1024030784 | Backend, matching engine, booking transaction; Firestore data layer and rules for the E-Rickshaw app | [1024030784-Trijal-index.md](1024030784-Trijal-index.md) |
+| Arpita | 1024030778 | Driver onboarding, dashboard, trip lifecycle; driver phone sign-in and approval gate | [1024030778-Arpita-index.md](1024030778-Arpita-index.md) |
+| Tushit | 1024031079 | Frontend, student booking flow; passenger flow, theme and campus sign-up | [1024031079-Tushit-index.md](1024031079-Tushit-index.md) |

@@ -6,7 +6,7 @@
 
 \pagenumbering{roman}
 \chapter*{Certificate}
-This is to certify that the project entitled \textbf{``Thapar Auto: A Campus E-rickshaw Booking and Seat-pooling System''}, submitted by \ph{Member 1}, \ph{Member 2}, \ph{Member 3} and \ph{Member 4} in partial fulfilment of the requirements of the course UCS553 Enterprise Web Application, is a record of work carried out under my supervision during August--November 2026.
+This is to certify that the project entitled \textbf{``Thapar Auto: A Campus E-rickshaw Booking and Seat-pooling System''}, submitted by Trijal (1024030784), Arpita (1024030778) and Tushit (1024031079) in partial fulfilment of the requirements of the course UCS553 Enterprise Web Application, is a record of work carried out under my supervision during August--November 2026.
 
 \vspace{2.5cm}
 \ph{Guide Name}\\ \ph{Designation}\\ Computer Science and Engineering Department\\ Thapar Institute of Engineering and Technology, Patiala
@@ -238,6 +238,16 @@ Completing a trip marks paid and on-board bookings COMPLETED and cancels booking
 
 \section{Client architecture}
 The Flutter app uses \code{provider} for app-wide state (\code{AppState}: role, identity, session restore). \code{ApiService} wraps every endpoint and maps errors to readable messages, and \code{SessionService} and \code{SavedPlaces} persist to \code{shared\_preferences}. A shared theme (\code{AppTheme}) gives the red \#E11D2A and white look. \code{CampusMap} draws OpenStreetMap tiles, the six stops, the route polyline and animated autos. On the web, signed-out users are sent to \code{login.html}, which also offers the demo accounts.
+
+\section{Companion app: E-Rickshaw (Firebase)}
+Alongside the main system, the team adapted the open-source \emph{E-Rickshaw} app (\code{Sparsh752/E-Rickshaw}, built for IIT Guwahati) for Thapar, in \code{code/e-rickshaw}. It uses a different model: passengers post a ride request and verified drivers accept it from a live feed, with Firebase Authentication and Cloud Firestore instead of a REST API. The team's changes include:
+\begin{itemize}
+\item Firestore security rules as the real gate: only the owner creates a request, only an admin-verified driver can accept it, and no client can create an admin. The emulator test suite grew from 21 to 40 cases.
+\item Snapshot listeners instead of once-a-second polling, filtering out claimed requests on the server.
+\item Driver sign-in by mobile OTP, with the phone number taken from the verified token, and an approval gate that waits for an admin.
+\item Passenger sign-up restricted to verified \code{@thapar.edu} addresses, Thapar stop list, a single app-wide theme and a three-page onboarding.
+\end{itemize}
+The upstream project carries no licence, so its authors keep all rights. The copy here is credited to them and is not a claim of original authorship.
 
 %======================================================================
 \chapter{User Interface}

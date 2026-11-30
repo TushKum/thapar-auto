@@ -2,7 +2,7 @@
 
 Campus e-rickshaw booking and seat pooling for Thapar Institute of Engineering and Technology, Patiala. Students book a shared seat (Rs 10) or a whole auto (Rs 40) between six campus stops. The server pools riders into autos already heading their way and dispatches idle autos from a fair first-in-first-out queue. Drivers ("Captains") go online, start rides with the rider's OTP, complete trips and track earnings.
 
-**Course:** UCS553 Enterprise Web Application · **Team:** [Member 1], [Member 2], [Member 3], [Member 4] · **Guide:** [Guide Name]
+**Course:** UCS553 Enterprise Web Application · **Team:** Trijal (1024030784), Arpita (1024030778), Tushit (1024031079) · **Guide:** [Guide Name]
 
 - **Live site:** https://tushkum.github.io/thapar-auto/ (web app at `/app/`, demo accounts, no password)
 - **API:** https://thapar-auto.onrender.com/api/health (Render free tier; the first request after it sleeps takes about a minute)
@@ -13,6 +13,7 @@ Campus e-rickshaw booking and seat pooling for Thapar Institute of Engineering a
 |---|---|
 | [`app/`](app) | Flutter client for Android and the web |
 | [`backend/`](backend) | Spring Boot 3.3 API (Java 17, Spring Security, JPA, Flyway, MySQL/H2) |
+| [`code/e-rickshaw/`](code/e-rickshaw) | Firebase-based E-Rickshaw app (Week 5), adapted for Thapar from [Sparsh752/E-Rickshaw](https://github.com/Sparsh752/E-Rickshaw); see its README for credit |
 | [`prototype-backend/`](prototype-backend) | The September Node.js + Express + SQLite prototype server, kept for the record |
 | [`docs/proposal/`](docs/proposal) | Proposal report and slides (LaTeX + PDF) |
 | [`docs/prototype/`](docs/prototype) | Prototype report and slides (LaTeX + PDF); `archive/` holds the original prototype report |
@@ -21,7 +22,7 @@ Campus e-rickshaw booking and seat pooling for Thapar Institute of Engineering a
 | [`docs/gantt/`](docs/gantt) | Gantt chart, Aug–Nov 2026 |
 | [`docs/test-cases/`](docs/test-cases) | 29 test cases in the course template, plus the script that runs them |
 | [`docs/screenshots/`](docs/screenshots) | App screenshots used in the reports |
-| [`journals/`](journals) | One markdown journal per team member |
+| [`journals/`](journals) | Weekly journals for Trijal, Arpita and Tushit |
 | [`site/`](site) | GitHub Pages landing page |
 | [`Dockerfile`](Dockerfile), [`render.yaml`](render.yaml), [`backend/Dockerfile`](backend/Dockerfile) | API deployment (root Dockerfile for a Render service created from the repo root; Blueprint uses `backend/`) |
 | [`.github/workflows/`](.github/workflows) | CI tests and Pages deployment |
