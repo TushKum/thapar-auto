@@ -1,0 +1,62 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # Where the deployed Spring Boot API lives (see render.yaml). Override with a
+  # repository variable named API_ORIGIN if the Render service URL differs.
+  API_ORIGIN: ${{ vars.API_ORIGIN || 'https://thapar-auto-api.onrender.com' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.3
+          channel: stable
+          cache: true
+      - name: Build Flutter web app
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/app/" \
+            --dart-define=API_ORIGIN="$API_ORIGIN"
+          printf 'window.THAPAR_API_ORIGIN = "%s";\n' "$API_ORIGIN" > build/web/config.js
+      - name: Assemble site
+        run: |
+          mkdir -p _site/docs/uml _site/docs/gantt _site/docs/test-cases
+          cp site/index.html _site/
+          cp -r app/build/web _site/app
+          for d in proposal prototype final; do mkdir -p _site/docs/$d && cp docs/$d/*.pdf _site/docs/$d/; done
+          cp -r docs/screenshots _site/docs/
+          for f in docs/uml/*/; do n=$(basename "$f"); cp "$f"/*.png "_site/docs/uml/$n.png"; done
+          cp docs/gantt/gantt.png _site/docs/gantt/
+          cp docs/test-cases/Thapar_Auto_Test_Cases.xlsx _site/docs/test-cases/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

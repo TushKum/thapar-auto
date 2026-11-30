@@ -1,0 +1,73 @@
+# Thapar Auto
+
+Campus e-rickshaw booking and seat pooling for Thapar Institute of Engineering and Technology, Patiala. Students book a shared seat (Rs 10) or a whole auto (Rs 40) between six campus stops. The server pools riders into autos already heading their way and dispatches idle autos from a fair first-in-first-out queue. Drivers ("Captains") go online, start rides with the rider's OTP, complete trips and track earnings.
+
+**Course:** UCS553 Enterprise Web Application · **Team:** [Member 1], [Member 2], [Member 3], [Member 4] · **Guide:** [Guide Name]
+
+- **Live site:** https://tushkum.github.io/thapar-auto/ (web app at `/app/`, demo accounts, no password)
+- **API:** deployed on Render from [`render.yaml`](render.yaml)
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| [`app/`](app) | Flutter client for Android and the web |
+| [`backend/`](backend) | Spring Boot 3.3 API (Java 17, Spring Security, JPA, Flyway, MySQL/H2) |
+| [`docs/proposal/`](docs/proposal) | Proposal report and slides (LaTeX + PDF) |
+| [`docs/prototype/`](docs/prototype) | Prototype report and slides (LaTeX + PDF) |
+| [`docs/final/`](docs/final) | Final report and slides (LaTeX + PDF) |
+| [`docs/uml/`](docs/uml) | 8 UML diagrams, one folder each (PlantUML source, PNG, SVG) |
+| [`docs/gantt/`](docs/gantt) | Gantt chart, Aug–Nov 2026 |
+| [`docs/test-cases/`](docs/test-cases) | 29 test cases in the course template, plus the script that runs them |
+| [`docs/screenshots/`](docs/screenshots) | App screenshots used in the reports |
+| [`journals/`](journals) | One markdown journal per team member |
+| [`site/`](site) | GitHub Pages landing page |
+| [`render.yaml`](render.yaml), [`backend/Dockerfile`](backend/Dockerfile) | API deployment |
+| [`.github/workflows/`](.github/workflows) | CI tests and Pages deployment |
+
+## Run it locally
+
+Backend (demo mode with seeded students and drivers, in-memory H2), on http://localhost:8080:
+
+```bash
+cd backend && ./gradlew bootRun
+```
+
+Web app, on http://localhost:8765:
+
+```bash
+cd app && flutter build web --release && python3 -m http.server 8765 -d build/web
+```
+
+Android APK pointing at your laptop's backend:
+
+```bash
+cd app && flutter build apk --release --dart-define=API_ORIGIN=http://<laptop-ip>:8080
+```
+
+Use the `mysql` Spring profile with `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` for a real MySQL database, and set `DEMO_MODE=false` to require real sign-in.
+
+## Tests
+
+```bash
+cd backend && ./gradlew test          # 39 JUnit tests
+cd app && flutter test                # 10 Flutter tests
+python3 docs/test-cases/run_api_tests.py http://localhost:8080   # 23 API test cases (fresh backend)
+```
+
+## Deploy
+
+1. **API on Render:** New → Blueprint → choose this repository. Render reads `render.yaml`, builds `backend/Dockerfile` and starts the service `thapar-auto-api`. If Render gives it a different URL, set a repository variable `API_ORIGIN` to that URL and re-run the Pages workflow.
+2. **Web app and site:** every push to `main` runs `.github/workflows/pages.yml`, which builds the Flutter web app against the API and publishes it with the docs to GitHub Pages.
+
+The free Render instance sleeps after 15 minutes idle. The first request then takes up to a minute, and the in-memory demo data resets.
+
+## Documents
+
+Rebuild every PDF with [Tectonic](https://tectonic-typesetting.github.io):
+
+```bash
+docs/build-pdfs.sh
+```
+
+Each `docs/<stage>/` folder is self-contained, so it can also be uploaded to Overleaf and compiled with XeLaTeX. Re-render a UML diagram with `java -jar plantuml.jar -tpng -tsvg <file>.puml`.

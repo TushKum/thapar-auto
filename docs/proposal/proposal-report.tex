@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage{thapar-report}
+
+\begin{document}
+\thaparTitle{PROJECT PROPOSAL}{A campus e-rickshaw booking and seat-pooling system}{August 2026}
+
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Thapar Institute's campus is served by shared electric auto-rickshaws that circulate between a fixed set of stops: the Main Gate, the hostels, the academic block, the library and the sports complex. Today the service runs with no shared information. Students cannot see whether an auto is coming or how many seats are left, and drivers cannot see that a student two stops ahead is waiting to go the same way. Autos leave half empty while students wait, fares are settled informally, and nobody can say how well the fleet is used.
+
+We propose \textbf{Thapar Auto}, a booking system in the style of Uber, Ola and Rapido but built for a closed campus loop. A student picks a pickup and drop stop and sees the fare before booking. The server either adds them to an auto already heading the same way (\emph{seat pooling}) or dispatches the next idle auto from a fair, first-in-first-out queue. Drivers get a dashboard with their queue position, rider list and earnings. Payment stays with UPI, paid straight to the driver.
+
+The system will be a Flutter app for Android and the web, backed by a REST API. Access is limited to holders of a \code{@thapar.edu} email. This proposal sets out the problem, objectives, scope, the proposed design, the technology choices, feasibility and a 17-week plan ending with final submission on 30 November 2026.
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\section{Background}
+Thapar Institute of Engineering and Technology, Patiala, has a large residential campus. Students move between hostels, lecture blocks, the library and sports facilities many times a day. Electric auto-rickshaws (``e-autos'') run a loop along six regular stops, charging a small flat fare per seat. The service is popular, but it works entirely by chance: a student walks to a stop and hopes an auto with a free seat passes by.
+
+Ride-hailing apps such as Uber, Ola and Rapido solved the same coordination problem in cities by putting supply and demand on one screen. Their model does not transfer directly to a campus: routes are fixed, fares are tiny, the user base is closed, and most trips are shared. A purpose-built system can use those constraints to keep things simple.
+
+\section{Problem statement}
+\begin{enumerate}
+\item \textbf{Students cannot see supply.} There is no way to know whether an auto is approaching, how full it is, or how long the wait will be.
+\item \textbf{Drivers cannot see demand.} An auto passes a stop with empty seats while a student waits for the next one, simply because the driver did not know.
+\item \textbf{Uneven work for drivers.} Drivers who push to the front of the queue at the gate get more trips; there is no fair rotation.
+\item \textbf{No records.} Fares are settled informally in cash or UPI with no record of trips, occupancy or earnings.
+\item \textbf{No access control or safety features.} Anyone can flag an auto; there is no rider identity, no ride verification and no emergency option.
+\end{enumerate}
+
+\section{Motivation}
+Putting the existing service on a phone, without new vehicles or infrastructure, should raise the number of riders per trip, shorten waiting times, give drivers a fair share of trips and a clear earnings record, and make rides traceable and safer.
+
+\chapter{Objectives}
+\begin{enumerate}
+\item Let a student book one or more seats between any two campus stops and see the fare before confirming.
+\item Implement a \textbf{seat-pooling matcher} that adds a rider to a compatible auto already on the road before dispatching a new one.
+\item Keep idle autos in a \textbf{cyclic first-in-first-out queue} so that dispatch is fair across drivers.
+\item Provide a \textbf{driver dashboard} with queue position, the rider manifest, trip completion and earnings.
+\item Restrict sign-up to verified \code{@thapar.edu} students; store only hashed credentials and session tokens.
+\item Support UPI payment by showing the driver's QR code, with a clear flat fare of \Rs10 per seat.
+\item Run on Android and in a web browser from one codebase.
+\item Deliver tested, documented and deployed software with UML design, a test-case suite and project reports.
+\end{enumerate}
+
+\chapter{Scope}
+\section{In scope}
+\begin{itemize}
+\item Student and driver registration and sign-in.
+\item Campus stop catalogue (six ordered stops) and route direction.
+\item Availability preview, booking, pooling and dispatch.
+\item UPI QR display and payment confirmation.
+\item Driver dashboard: queue position, manifest, complete trip.
+\item Trip history for students.
+\item A demo mode with sample users for presentations.
+\end{itemize}
+\section{Out of scope}
+\begin{itemize}
+\item Real GPS tracking of autos (positions are reasoned about by stop order only).
+\item A payment gateway; money moves directly over UPI between student and driver.
+\item Routes outside the campus loop and surge pricing.
+\item An administrator web console (may be added later).
+\end{itemize}
+
+\chapter{Existing Solutions}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{l X X X}
+\toprule
+ & \textbf{Uber / Ola} & \textbf{Rapido} & \textbf{Thapar Auto (proposed)} \\
+\midrule
+Users & Anyone & Anyone & Thapar students and campus drivers only \\
+Routes & Any address & Any address & Fixed six-stop campus loop \\
+Pooling & Separate ``Pool'' product & Shared auto in some cities & Pooling is the default \\
+Driver dispatch & Nearest driver & Nearest captain & Fair FIFO queue of idle autos \\
+Fare & Dynamic, surge & Dynamic & Flat \Rs10 per seat \\
+Payment & In-app, cards, UPI & In-app, UPI, cash & Direct UPI to driver \\
+Ride safety & OTP, SOS, share trip & OTP, SOS & Planned: OTP, SOS, share trip \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison with commercial ride-hailing apps}
+\end{table}
+Commercial apps are built for open cities. They do not restrict users to one institution, they optimise for distance rather than fairness among a small fleet, and their pricing is unsuited to a \Rs10 campus ride.
+
+\chapter{Proposed System}
+\section{Overview}
+The system has two parts: a cross-platform \textbf{client} for students and drivers, and a \textbf{server} that owns all business rules and data. The client never decides who rides where; it asks the server, which keeps every booking decision consistent even when many students book at once.
+
+\section{Modules}
+\begin{description}[style=nextline]
+\item[M1. Authentication] Student sign-up with an institute email, driver sign-up with mobile number; opaque bearer tokens stored only as SHA-256 hashes.
+\item[M2. Stops and routing] Ordered campus stops; direction derived from pickup and drop order.
+\item[M3. Availability] Read-only preview of poolable autos, idle autos and fare.
+\item[M4. Booking and pooling] Atomic seat reservation; pool first, otherwise dispatch from the queue.
+\item[M5. Payment] Driver's UPI QR shown to the student; student confirms payment.
+\item[M6. Driver dashboard] Queue position, manifest, complete trip.
+\item[M7. History] A student's past and active bookings.
+\end{description}
+
+\section{Preliminary architecture}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{figures/use-case.png}
+\caption{Draft use cases (refined in the design phase)}
+\end{figure}
+
+\section{Technology choices}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+\textbf{Layer} & \textbf{Choice} & \textbf{Reason} \\
+\midrule
+Client & Flutter (Dart) & One codebase for Android and web; fast UI iteration \\
+Prototype server & Node.js + Express, SQLite & Quickest way to validate the matching logic \\
+Final server & Java 17, Spring Boot 3 & Course focus on enterprise web; strong transactions and security \\
+Database & MySQL (H2 for development) & Relational data with foreign keys and row locks \\
+Migrations & Flyway & Versioned, repeatable schema changes \\
+Maps & OpenStreetMap via flutter\_map & Free, no API key needed \\
+Hosting & Render (API), GitHub Pages (web) & Free tiers suitable for a student project \\
+\bottomrule
+\end{tabularx}
+\caption{Planned technology stack}
+\end{table}
+
+\chapter{Methodology}
+We will work in short iterations of one to two weeks. Each iteration ends with a working build demonstrated to the team. Requirements and UML come first. A quick prototype will then prove the pooling algorithm. After that the backend is rebuilt on Spring Boot with tests, and features are layered on top. Code is kept in one Git repository with the app, backend and documents together.
+
+\chapter{Feasibility}
+\begin{description}[style=nextline]
+\item[Technical] All components are mature open-source tools the team has used in coursework. The hardest part, concurrent seat booking, is a standard database-locking problem.
+\item[Economic] No paid services are required: free hosting tiers, OpenStreetMap tiles and UPI (no gateway fees). Cost: nil.
+\item[Operational] Students already carry smartphones and pay drivers by UPI. Drivers need only a basic Android phone. Demo mode lets the system be shown without real accounts.
+\item[Schedule] The plan below fits the August--November semester with slack before final submission.
+\end{description}
+
+\chapter{Timeline}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/gantt.png}
+\caption{Project schedule, 3 August -- 30 November 2026}
+\end{figure}
+\begin{table}[H]\centering\small
+\begin{tabular}{l l}
+\toprule
+\textbf{Milestone} & \textbf{Date} \\
+\midrule
+Proposal submission & 21 August 2026 \\
+Prototype demonstration & 29 September 2026 \\
+Final submission and deployment & 30 November 2026 \\
+\bottomrule
+\end{tabular}
+\caption{Milestones}
+\end{table}
+
+\chapter{Expected Outcomes}
+\begin{itemize}
+\item A working Android and web app where students book shared seats and drivers run trips from a fair queue.
+\item Higher average occupancy per trip, through pooling.
+\item A record of trips, fares and earnings.
+\item Design and test documentation: eight UML diagrams, a Gantt chart, a test-case suite and reports.
+\end{itemize}
+
+\chapter{Team and Responsibilities}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+\textbf{Member} & \textbf{Roll No.} & \textbf{Primary responsibility} \\
+\midrule
+\ph{Member 1} & \ph{Roll No.} & Backend: API, matching algorithm, database \\
+\ph{Member 2} & \ph{Roll No.} & Flutter client: student screens, maps \\
+\ph{Member 3} & \ph{Roll No.} & Flutter client: driver screens, web login \\
+\ph{Member 4} & \ph{Roll No.} & UML, testing, documentation, deployment \\
+\bottomrule
+\end{tabularx}
+\caption{Team (placeholders, to be filled in)}
+\end{table}
+
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Flutter documentation. \url{https://docs.flutter.dev}
+\item Spring Boot reference documentation. \url{https://docs.spring.io/spring-boot}
+\item Flyway documentation. \url{https://documentation.red-gate.com/fd}
+\item OpenStreetMap tile usage policy. \url{https://operations.osmfoundation.org/policies/tiles/}
+\item NPCI, Unified Payments Interface overview. \url{https://www.npci.org.in/what-we-do/upi/product-overview}
+\item M. Fowler, \emph{UML Distilled}, 3rd ed., Addison-Wesley, 2003.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,26 @@
+.DS_Store
+# Flutter
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/local.properties
+app/android/.gradle/
+app/ios/Pods/
+*.iml
+.idea/
+# Backend
+backend/build/
+backend/.gradle/
+backend/uploads/
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+# Site build
+_site/
+# Python
+__pycache__/

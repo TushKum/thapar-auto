@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thapar Auto</title>
+<meta name="description" content="Campus e-rickshaw booking and seat pooling for Thapar Institute. Flutter + Spring Boot.">
+<style>
+  :root { --red:#E11D2A; --red-dark:#B81420; --ink:#1A1A1A; --muted:#6B7280; --line:#E5E7EB; --soft:#FFF1F2; --bg:#FFFFFF; --card:#FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#F3F4F6; --muted:#9CA3AF; --line:#2A2A2E; --soft:#2A1416; --bg:#111114; --card:#18181C; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  a { color:var(--red); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
+  header.hero { background:linear-gradient(135deg,var(--red),var(--red-dark)); color:#fff; padding:64px 0 72px; }
+  .hero h1 { font-size:clamp(40px,7vw,72px); margin:0; letter-spacing:-1.5px; line-height:1; }
+  .hero p { font-size:clamp(17px,2.2vw,21px); max-width:620px; opacity:.92; margin:18px 0 28px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:12px; font-weight:700; text-decoration:none; }
+  .btn.primary { background:#fff; color:var(--red); }
+  .btn.ghost { border:1.5px solid rgba(255,255,255,.7); color:#fff; }
+  .note { font-size:13px; opacity:.85; margin-top:14px; }
+  section { padding:56px 0 8px; }
+  h2 { font-size:28px; margin:0 0 6px; letter-spacing:-.5px; }
+  .lede { color:var(--muted); margin:0 0 24px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  .shots { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
+  .shots img { width:100%; border-radius:14px; border:1px solid var(--line); display:block; }
+  .shots figcaption { font-size:13px; color:var(--muted); margin-top:6px; text-align:center; }
+  ul.docs { list-style:none; padding:0; margin:0; display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  ul.docs li { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--card); }
+  ul.docs b { display:block; }
+  .uml { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+  .uml a { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .uml img { width:100%; height:170px; object-fit:contain; display:block; padding:8px; }
+  .uml span { display:block; padding:8px 12px; border-top:1px solid var(--line); font-weight:700; font-size:14px; background:var(--card); color:var(--ink); }
+  .tag { display:inline-block; background:var(--soft); color:var(--red); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-right:6px; }
+  footer { padding:48px 0; color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:56px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Thapar Auto</h1>
+    <p>Campus e-rickshaw rides, booked in a tap. Shared seats from Rs 10, private autos for Rs 40, fair dispatch for drivers, and a live map of the campus loop.</p>
+    <div class="btns">
+      <a class="btn primary" href="app/">Open the web app</a>
+      <a class="btn ghost" href="docs/final/final-report.pdf">Final report (PDF)</a>
+      <a class="btn ghost" href="https://github.com/TushKum/thapar-auto">Source on GitHub</a>
+    </div>
+    <p class="note">Demo mode: pick any sample student or driver to sign in, no password needed. The API runs on a free host that sleeps when idle, so the first load can take up to a minute.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <p class="lede">Uber, Rapido and Ola ideas, built around a six-stop campus loop.</p>
+    <div class="grid">
+      <div class="card"><h3>Seat pooling</h3><p>A shared booking joins the fullest auto already heading your way. Row locks mean the last seat is never sold twice.</p></div>
+      <div class="card"><h3>Fair queue</h3><p>Idle autos are dispatched first-in, first-out. Drivers can go online or offline, but not mid-trip.</p></div>
+      <div class="card"><h3>Ride OTP</h3><p>The rider reads a 4-digit code to the driver to start the ride. Five wrong tries lock the booking.</p></div>
+      <div class="card"><h3>Safety and trust</h3><p>Driver card with number plate and rating, call, share trip, SOS, ratings and receipts.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Screens</h2>
+    <p class="lede">Captured from the running app at phone size.</p>
+    <div class="shots">
+      <figure><img src="docs/screenshots/02-home.jpg" alt="Home screen with live map and Where to panel" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="docs/screenshots/04-ride-options.jpg" alt="Shared and Private ride options with fares" loading="lazy"><figcaption>Ride options</figcaption></figure>
+      <figure><img src="docs/screenshots/06-ride.jpg" alt="Live ride with OTP and driver card" loading="lazy"><figcaption>Live ride</figcaption></figure>
+      <figure><img src="docs/screenshots/07-captain.jpg" alt="Captain dashboard with online switch and earnings" loading="lazy"><figcaption>Captain dashboard</figcaption></figure>
+      <figure><img src="docs/screenshots/09-receipt.jpg" alt="Ride receipt" loading="lazy"><figcaption>Receipt</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Documents</h2>
+    <p class="lede">LaTeX sources are in the repository next to each PDF.</p>
+    <ul class="docs">
+      <li><span class="tag">Proposal</span><b>Proposal report and slides</b><a href="docs/proposal/proposal-report.pdf">Report</a> · <a href="docs/proposal/proposal-slides.pdf">Slides</a></li>
+      <li><span class="tag">Prototype</span><b>Prototype report and slides</b><a href="docs/prototype/prototype-report.pdf">Report</a> · <a href="docs/prototype/prototype-slides.pdf">Slides</a></li>
+      <li><span class="tag">Final</span><b>Final report and slides</b><a href="docs/final/final-report.pdf">Report</a> · <a href="docs/final/final-slides.pdf">Slides</a></li>
+      <li><span class="tag">Testing</span><b>29 test cases, all passing</b><a href="docs/test-cases/Thapar_Auto_Test_Cases.xlsx">Spreadsheet</a></li>
+      <li><span class="tag">Plan</span><b>Gantt chart, Aug–Nov 2026</b><a href="docs/gantt/gantt.png">View</a></li>
+      <li><span class="tag">Team</span><b>Member journals</b><a href="https://github.com/TushKum/thapar-auto/tree/main/journals">On GitHub</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>UML diagrams</h2>
+    <p class="lede">Eight views of the design, drawn in PlantUML.</p>
+    <div class="uml">
+      <a href="docs/uml/01-use-case.png"><img src="docs/uml/01-use-case.png" alt="Use case diagram" loading="lazy"><span>Use case</span></a>
+      <a href="docs/uml/02-class.png"><img src="docs/uml/02-class.png" alt="Class diagram" loading="lazy"><span>Class</span></a>
+      <a href="docs/uml/03-sequence.png"><img src="docs/uml/03-sequence.png" alt="Sequence diagram" loading="lazy"><span>Sequence</span></a>
+      <a href="docs/uml/04-activity.png"><img src="docs/uml/04-activity.png" alt="Activity diagram" loading="lazy"><span>Activity</span></a>
+      <a href="docs/uml/05-state-machine.png"><img src="docs/uml/05-state-machine.png" alt="State machine diagram" loading="lazy"><span>State machine</span></a>
+      <a href="docs/uml/06-component.png"><img src="docs/uml/06-component.png" alt="Component diagram" loading="lazy"><span>Component</span></a>
+      <a href="docs/uml/07-deployment.png"><img src="docs/uml/07-deployment.png" alt="Deployment diagram" loading="lazy"><span>Deployment</span></a>
+      <a href="docs/uml/08-communication.png"><img src="docs/uml/08-communication.png" alt="Communication diagram" loading="lazy"><span>Communication</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <p class="lede">Flutter 3.35 (Android + web) · Spring Boot 3.3 on Java 17 · Spring Security · JPA/Hibernate · Flyway · MySQL / H2 · OpenStreetMap · Docker on Render · GitHub Pages</p>
+  </section>
+</main>
+<footer><div class="wrap">Thapar Auto · UCS553 Enterprise Web Application · Thapar Institute of Engineering and Technology, Patiala · 2026</div></footer>
+</body>
+</html>
