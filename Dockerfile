@@ -14,7 +14,7 @@ COPY --from=build /src/build/libs/*.jar app.jar
 # Defaults for the hosted demo; Render environment variables override them.
 ENV SPRING_PROFILES_ACTIVE=dev \
     DEMO_MODE=true \
-    CORS_ORIGINS=https://tushkum.github.io \
+    CORS_ORIGINS=https://tushkum.github.io,https://tmittal24.github.io \
     UPLOADS_DIR=/tmp/uploads \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
 EXPOSE 8080
