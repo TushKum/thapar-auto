@@ -13,8 +13,9 @@ Campus e-rickshaw booking and seat pooling for Thapar Institute of Engineering a
 |---|---|
 | [`app/`](app) | Flutter client for Android and the web |
 | [`backend/`](backend) | Spring Boot 3.3 API (Java 17, Spring Security, JPA, Flyway, MySQL/H2) |
+| [`prototype-backend/`](prototype-backend) | The September Node.js + Express + SQLite prototype server, kept for the record |
 | [`docs/proposal/`](docs/proposal) | Proposal report and slides (LaTeX + PDF) |
-| [`docs/prototype/`](docs/prototype) | Prototype report and slides (LaTeX + PDF) |
+| [`docs/prototype/`](docs/prototype) | Prototype report and slides (LaTeX + PDF); `archive/` holds the original prototype report |
 | [`docs/final/`](docs/final) | Final report and slides (LaTeX + PDF) |
 | [`docs/uml/`](docs/uml) | 8 UML diagrams, one folder each (PlantUML source, PNG, SVG) |
 | [`docs/gantt/`](docs/gantt) | Gantt chart, Aug–Nov 2026 |
@@ -22,7 +23,7 @@ Campus e-rickshaw booking and seat pooling for Thapar Institute of Engineering a
 | [`docs/screenshots/`](docs/screenshots) | App screenshots used in the reports |
 | [`journals/`](journals) | One markdown journal per team member |
 | [`site/`](site) | GitHub Pages landing page |
-| [`render.yaml`](render.yaml), [`backend/Dockerfile`](backend/Dockerfile) | API deployment |
+| [`Dockerfile`](Dockerfile), [`render.yaml`](render.yaml), [`backend/Dockerfile`](backend/Dockerfile) | API deployment (root Dockerfile for a Render service created from the repo root; Blueprint uses `backend/`) |
 | [`.github/workflows/`](.github/workflows) | CI tests and Pages deployment |
 
 ## Run it locally

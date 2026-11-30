@@ -1,0 +1,9 @@
+app
+docs
+site
+journals
+prototype-backend
+backend/build
+backend/.gradle
+backend/uploads
+.git

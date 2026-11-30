@@ -24,3 +24,7 @@ backend/uploads/
 _site/
 # Python
 __pycache__/
+prototype-backend/node_modules/
+prototype-backend/*.db*
+prototype-backend/uploads/
+.claude/
