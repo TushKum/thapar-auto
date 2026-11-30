@@ -17,7 +17,7 @@ concurrency:
 env:
   # Where the deployed Spring Boot API lives (see render.yaml). Override with a
   # repository variable named API_ORIGIN if the Render service URL differs.
-  API_ORIGIN: ${{ vars.API_ORIGIN || 'https://thapar-auto-api.onrender.com' }}
+  API_ORIGIN: ${{ vars.API_ORIGIN || 'https://thapar-auto.onrender.com' }}
 
 jobs:
   build:

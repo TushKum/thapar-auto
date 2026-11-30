@@ -5,7 +5,7 @@ Campus e-rickshaw booking and seat pooling for Thapar Institute of Engineering a
 **Course:** UCS553 Enterprise Web Application · **Team:** [Member 1], [Member 2], [Member 3], [Member 4] · **Guide:** [Guide Name]
 
 - **Live site:** https://tushkum.github.io/thapar-auto/ (web app at `/app/`, demo accounts, no password)
-- **API:** deployed on Render from [`render.yaml`](render.yaml)
+- **API:** https://thapar-auto.onrender.com/api/health (Render free tier; the first request after it sleeps takes about a minute)
 
 ## Repository layout
 
@@ -58,7 +58,7 @@ python3 docs/test-cases/run_api_tests.py http://localhost:8080   # 23 API test c
 
 ## Deploy
 
-1. **API on Render:** New → Blueprint → choose this repository. Render reads `render.yaml`, builds `backend/Dockerfile` and starts the service `thapar-auto-api`. If Render gives it a different URL, set a repository variable `API_ORIGIN` to that URL and re-run the Pages workflow.
+1. **API on Render:** New → Blueprint → choose this repository. Render reads `render.yaml`, builds `backend/Dockerfile` and starts the service `thapar-auto-api`. Alternatively, a plain Web Service from the repo root builds the root `Dockerfile` (that is how the live service `thapar-auto` runs). If Render gives it a different URL, set a repository variable `API_ORIGIN` to that URL and re-run the Pages workflow.
 2. **Web app and site:** every push to `main` runs `.github/workflows/pages.yml`, which builds the Flutter web app against the API and publishes it with the docs to GitHub Pages.
 
 The free Render instance sleeps after 15 minutes idle. The first request then takes up to a minute, and the in-memory demo data resets.
